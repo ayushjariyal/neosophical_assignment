@@ -30,6 +30,8 @@ INSTALLED_APPS = [
     "rest_framework",
     # Needed to blacklist old refresh tokens
     "rest_framework_simplejwt.token_blacklist",
+    # Swagger page
+    "drf_spectacular",
     "accounts",
     "events",
 ]
@@ -37,6 +39,14 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.common.CommonMiddleware",
+]
+
+# Only the Swagger page uses a template
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "APP_DIRS": True,
+    }
 ]
 
 
@@ -87,7 +97,24 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "common.pagination.DefaultPagination",
     "EXCEPTION_HANDLER": "common.exceptions.custom_exception_handler",
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "TEST_REQUEST_DEFAULT_FORMAT": "json",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Events Platform API",
+    "DESCRIPTION": (
+        "Sign up, verify the email with the OTP and log in. Then click Authorize "
+        "and paste the access token to use the other endpoints.\n\n"
+        'Errors look like this: `{"detail": "message", "code": "error_code"}`'
+    ),
+    "VERSION": "1.0.0",
+    # The schema has its own url, no need to list it on the page
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SWAGGER_UI_SETTINGS": {
+        # Keep the token after a page refresh
+        "persistAuthorization": True,
+    },
 }
 
 SIMPLE_JWT = {

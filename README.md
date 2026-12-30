@@ -8,7 +8,7 @@ Built with Django 5.2, Django REST Framework, simplejwt and PostgreSQL.
 
 Base URL: https://neosophical-events-api.onrender.com
 
-It runs on a free plan and sleeps when idle, so the first request can take about a minute. There is no page at `/`, use the Postman collection to try it. OTP emails may land in spam.
+It runs on a free plan and sleeps when idle, so the first request can take about a minute. Open https://neosophical-events-api.onrender.com/docs to try it in the browser. OTP emails may land in spam.
 
 The scheduled emails run in the Docker setup below, not on the live API, because cron jobs are not part of the free plan.
 
@@ -68,7 +68,21 @@ python manage.py test
 
 ## API
 
+### Swagger
+
+Open `/docs` in the browser, for example http://localhost:8000/docs.
+
+1. Run signup, verify-email and login with "Try it out".
+2. Copy the `access` token from the login response.
+3. Click **Authorize**, paste the token and use the other endpoints.
+
+The token shows who is logged in, so paste the other one to switch between facilitator and seeker.
+
+### Postman
+
 Import `postman_collection.json` in Postman. Login saves the tokens for the other requests. The collection uses the live API, so change its `base_url` variable to `http://localhost:8000` for a local run. Set the two email variables to addresses you can open.
+
+### Endpoints
 
 | Method | Path | Who |
 |---|---|---|

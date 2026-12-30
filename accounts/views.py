@@ -5,6 +5,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from django.db import IntegrityError, transaction
 from django.utils import timezone
+from drf_spectacular.utils import OpenApiResponse, extend_schema
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -32,6 +33,10 @@ class PublicAPIView(APIView):
 
 
 class SignupView(PublicAPIView):
+    @extend_schema(
+        request=SignupSerializer,
+        responses={201: OpenApiResponse(description="User created and OTP sent")},
+    )
     def post(self, request):
         serializer = SignupSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -65,6 +70,10 @@ class SignupView(PublicAPIView):
 
 
 class VerifyEmailView(PublicAPIView):
+    @extend_schema(
+        request=VerifyEmailSerializer,
+        responses={200: OpenApiResponse(description="Email verified")},
+    )
     def post(self, request):
         serializer = VerifyEmailSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -82,6 +91,10 @@ class VerifyEmailView(PublicAPIView):
 
 
 class ResendOTPView(PublicAPIView):
+    @extend_schema(
+        request=ResendOTPSerializer,
+        responses={200: OpenApiResponse(description="New OTP sent")},
+    )
     def post(self, request):
         serializer = ResendOTPSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -110,6 +123,10 @@ class ResendOTPView(PublicAPIView):
 
 
 class LoginView(PublicAPIView):
+    @extend_schema(
+        request=LoginSerializer,
+        responses={200: OpenApiResponse(description="Access and refresh tokens")},
+    )
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)

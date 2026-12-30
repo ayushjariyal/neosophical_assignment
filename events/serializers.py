@@ -69,7 +69,7 @@ class MyEventSerializer(serializers.ModelSerializer):
         model = Event
         fields = EventSerializer.Meta.fields + ["total_enrollments", "available_seats"]
 
-    def get_available_seats(self, event):
+    def get_available_seats(self, event) -> int | None:
         # null means unlimited seats
         if event.capacity is None:
             return None

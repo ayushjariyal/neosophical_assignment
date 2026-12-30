@@ -2,6 +2,7 @@ from django.db import transaction
 from django.db.models import Case, Count, Q, Value, When
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -20,6 +21,8 @@ from .serializers import (
 )
 
 
+# Shows the search filters on the Swagger page
+@extend_schema_view(get=extend_schema(parameters=[EventFilterSerializer]))
 class EventListCreateView(generics.ListCreateAPIView):
     """GET searches events, POST creates an event."""
 
@@ -120,6 +123,7 @@ class MyEventsView(generics.ListAPIView):
 class EnrollView(APIView):
     permission_classes = [IsAuthenticated, IsSeeker]
 
+    @extend_schema(request=None, responses={201: EnrollmentSerializer})
     @transaction.atomic
     def post(self, request, pk):
         # Lock the event row. If two seekers want the last seat, the second
@@ -149,6 +153,7 @@ class EnrollView(APIView):
 class CancelEnrollmentView(APIView):
     permission_classes = [IsAuthenticated, IsSeeker]
 
+    @extend_schema(request=None, responses={200: EnrollmentSerializer})
     def post(self, request, pk):
         event = get_object_or_404(Event, pk=pk)
         enrollment = Enrollment.objects.filter(
