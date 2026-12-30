@@ -4,6 +4,14 @@ Backend for an events app with two roles. Facilitators create events and seekers
 
 Built with Django 5.2, Django REST Framework, simplejwt and PostgreSQL.
 
+## Live API
+
+Base URL: https://neosophical-events-api.onrender.com
+
+It runs on a free plan and sleeps when idle, so the first request can take about a minute. There is no page at `/`, use the Postman collection to try it. OTP emails may land in spam.
+
+The scheduled emails run in the Docker setup below, not on the live API, because cron jobs are not part of the free plan.
+
 ## Run with Docker
 
 ```
@@ -60,7 +68,7 @@ python manage.py test
 
 ## API
 
-Import `postman_collection.json` in Postman. Login saves the tokens for the other requests.
+Import `postman_collection.json` in Postman. Login saves the tokens for the other requests. The collection uses the live API, so change its `base_url` variable to `http://localhost:8000` for a local run. Set the two email variables to addresses you can open.
 
 | Method | Path | Who |
 |---|---|---|
