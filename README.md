@@ -6,7 +6,7 @@ Built with Django 5.2, Django REST Framework, simplejwt and PostgreSQL.
 
 ## Live API
 
-Base URL: https://neosophical-events-api.onrender.com
+Base URL: https://neosophical-events-api.onrender.com/docs
 
 It runs on a free plan and sleeps when idle, so the first request can take about a minute. Open https://neosophical-events-api.onrender.com/docs to try it in the browser. OTP emails may land in spam.
 
